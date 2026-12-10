@@ -1,5 +1,11 @@
 # Year Mission — SPEC.md
 
+## December 2026 direction: selectable monthly missions
+
+The primary experience is transitioning to one self-chosen mission at a time, normally a full calendar month with 7, 14, 21 and 30-day alternatives. A library of 40+ reusable templates, editable daily targets and minimum actions, and twelve optional monthly placeholders replace prescribed annual challenges. Flexibility, yoga and mobility are separate choices. No mission is assigned automatically.
+
+The initial release adds an explicitly labeled library and planning preview; the existing Today dashboard stays in place until authenticated persistence, check-ins, reviews and mission history are ready. The target navigation is Today, Missions, Progress and More; existing tools, data and direct routes remain accessible under More/legacy dashboard. Existing principles on non-punitive momentum, floors, privacy and deterministic state continue to apply. Where this direction conflicts with older screen descriptions below, this section controls the mission-first transition. See [Monthly Missions](docs/MONTHLY_MISSIONS.md) for scope and release gates.
+
 ## Purpose
 
 Year Mission is a private, mobile-first personal execution system for a one-year plan across four domains:
