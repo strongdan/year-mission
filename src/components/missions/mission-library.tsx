@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { calendarMonthStart, DEFAULT_MISSION_DURATION, filterMissionLibrary, MISSION_CATEGORIES, MISSION_DURATIONS, MISSION_LIBRARY, MONTHLY_IDEAS, missionWindow, type MissionCategory, type MissionDuration, type MissionTemplate } from "@/domain/monthly-missions";
+import { calendarMonthStart, DEFAULT_MISSION_DURATION, filterMissionLibrary, FOCUS_AREAS, MISSION_CATEGORIES, MISSION_DURATIONS, MISSION_LIBRARY, MONTHLY_IDEAS, missionWindow, type FocusAreaId, type MissionCategory, type MissionDuration, type MissionTemplate } from "@/domain/monthly-missions";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const field = "min-h-11 w-full rounded-xl border border-zinc-700 bg-background p-2.5 text-sm text-foreground";
@@ -15,10 +15,12 @@ export function MissionLibrary({ initialYear }: { initialYear: number }) {
   const [start, setStart] = useState(calendarMonthStart(initialYear, 1));
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<MissionCategory | undefined>(undefined);
+  const [focusArea, setFocusArea] = useState<FocusAreaId | undefined>(undefined);
   const [selected, setSelected] = useState<MissionTemplate | null>(null);
   const [action, setAction] = useState("");
   const [floor, setFloor] = useState("");
-  const shown = filterMissionLibrary(query, category);
+  const shown = filterMissionLibrary(query, category, focusArea);
+  const activeFocus = FOCUS_AREAS.find((item) => item.id === focusArea);
 
   function choose(item: MissionTemplate) {
     setSelected(item);
@@ -92,12 +94,26 @@ export function MissionLibrary({ initialYear }: { initialYear: number }) {
           </div>
         </section>
       )}
+      <section className={panel} aria-labelledby="focus-heading">
+        <h2 id="focus-heading" className="text-xl font-semibold">Year-long focus areas</h2>
+        <p className="mt-2 text-sm leading-relaxed text-zinc-400">Choose a direction and explore related monthly missions. Repeat, mix, or choose your own order. No focus is required.</p>
+        <label className="mt-3 block text-sm">Focus area
+          <select className={field} value={focusArea ?? ""} onChange={(event) => {
+            setFocusArea(FOCUS_AREAS.find((item) => item.id === event.target.value)?.id);
+            setCategory(undefined);
+          }}>
+            <option value="">All focus areas</option>
+            {FOCUS_AREAS.map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}
+          </select>
+        </label>
+        {activeFocus && <p className="mt-3 text-sm leading-relaxed text-zinc-300">{activeFocus.description} {activeFocus.missionIds.length} related missions.</p>}
+      </section>
       <section aria-labelledby="library-heading" className="space-y-3">
         <div>
           <h2 id="library-heading" className="text-xl font-semibold">Mission library</h2>
           <p className="mt-1 text-xs text-zinc-500">Explore {MISSION_LIBRARY.length} optional challenges.</p>
         </div>
-        <label className="block text-sm">Search missions<input className={field} type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Try yoga, sleep or hydration" /></label>
+        <label className="block text-sm">Search missions<input className={field} type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Try guitar, storytelling or breathing" /></label>
         <label className="block text-sm">Category
           <select className={field} value={category ?? ""} onChange={(event) => setCategory(MISSION_CATEGORIES.find((item) => item === event.target.value))}>
             <option value="">All categories</option>

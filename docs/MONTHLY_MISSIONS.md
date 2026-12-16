@@ -10,6 +10,8 @@ Year Mission is moving to a selectable sequence of personal experiments rather t
 - Preview and customize a daily target and a meaningful smaller action; link to existing guided routines where available.
 - The initial preview deliberately does not claim to save a mission or a check-in.
 
+Optional year-long **focus areas** group reusable monthly missions without automatically assigning them or prescribing their sequence. Starter areas include Calm & Confidence, Speaking & Expression, Guitar & Music, and Language Learning. Users may browse all missions or filter by focus; missions may belong to more than one area. A focus selection in the initial library is a preview, not a saved commitment.
+
 ## Persistent mission workflow (next implementation slice)
 
 - Add isolated, user-owned canonical mission, daily check-in and assessment data with RLS, additive migration, date-only range validation, one primary active mission and an atomic/idempotent check-in path. Never overload existing profile preference or experiment rows in a way that risks lost updates or changes legacy analytics.

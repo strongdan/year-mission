@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_MISSION_DURATION, MISSION_LIBRARY, MONTHLY_IDEAS, calendarMonthStart, filterMissionLibrary, missionWindow } from "./monthly-missions";
+import { DEFAULT_MISSION_DURATION, FOCUS_AREAS, MISSION_LIBRARY, MONTHLY_IDEAS, calendarMonthStart, filterMissionLibrary, missionWindow } from "./monthly-missions";
 
 describe("monthly mission library", () => {
   it("has at least 40 unique, complete templates and valid optional suggestions", () => {
@@ -18,6 +18,23 @@ describe("monthly mission library", () => {
     const ids = filterMissionLibrary("", "Movement").map((item) => item.id);
     expect(ids).toEqual(expect.arrayContaining(["daily-stretch", "yoga", "mobility"]));
     expect(filterMissionLibrary("  YOGA ").map((item) => item.id)).toContain("yoga");
+  });
+
+  it("offers reusable focus areas with unique IDs and valid mission members", () => {
+    expect(new Set(FOCUS_AREAS.map((area) => area.id)).size).toBe(FOCUS_AREAS.length);
+    for (const area of FOCUS_AREAS) {
+      expect(new Set(area.missionIds).size).toBe(area.missionIds.length);
+      expect(filterMissionLibrary("", undefined, area.id).map((item) => item.id).sort())
+        .toEqual([...area.missionIds].sort());
+    }
+    expect(filterMissionLibrary("", undefined, "calm-confidence").map((item) => item.id))
+      .toEqual(expect.arrayContaining(["hypnosis", "breathing", "humor", "social-courage"]));
+    expect(filterMissionLibrary("story", undefined, "speaking-expression").map((item) => item.id))
+      .toContain("storytelling");
+    expect(filterMissionLibrary("", "Movement", "guitar-music")).toEqual([]);
+    expect(filterMissionLibrary("guitar", undefined, "language-learning")).toEqual([]);
+    expect(filterMissionLibrary("", undefined, "language-learning").map((item) => item.id))
+      .toContain("language-speaking");
   });
 
   it("defaults to a full calendar month with leap-year support", () => {

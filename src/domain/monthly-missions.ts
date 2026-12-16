@@ -65,8 +65,109 @@ export const MISSION_LIBRARY: readonly MissionTemplate[] = [
   mission("music", "Music Practice", "Adventure & creativity", "Practice an instrument or singing for ten minutes.", "Practice one phrase."),
   mission("adventure", "Small Adventures", "Adventure & creativity", "Try one small new experience or vary your normal routine.", "Take a slightly different route or notice something new."),
   mission("photo", "Notice the World", "Adventure & creativity", "Take one intentional photograph of something you noticed.", "Notice one detail and describe it."),
+  mission("hypnosis", "Daily Self-Hypnosis", "Mind & confidence", "Choose a relaxation-oriented self-hypnosis track and listen for 5–10 minutes in a safe, quiet setting.", "Open the track and listen for one minute.", "/execute/hypnosis"),
+  mission("body-relaxation", "Release Body Tension", "Mind & confidence", "Spend five minutes gently noticing and releasing tension in your shoulders, jaw and hands.", "Notice one tense area and soften it if comfortable."),
+  mission("thought-reframing", "A Fairer Interpretation", "Mind & confidence", "Write one worried prediction and one other plausible explanation.", "Notice one assumption without treating it as a fact."),
+  mission("uncertainty", "Make Room for Uncertainty", "Mind & confidence", "Take one small, reversible action without needing complete certainty.", "Name one decision you can leave uncertain."),
+  mission("recover-mistakes", "Recover and Rejoin", "Mind & confidence", "After an ordinary mistake, make any needed repair and return to what matters.", "Use one kind, factual sentence about a mistake."),
+  mission("rumination", "Close the Replay", "Mind & confidence", "Identify one useful lesson from a replayed interaction, then return to a chosen activity.", "Notice the replay and name your next activity."),
+  mission("assertiveness", "Speak Up Kindly", "Relationships", "State one preference or make one respectful request.", "Name one preference to yourself."),
+  mission("humor", "Humor and Playfulness", "Adventure & creativity", "Notice a funny observation, tell a lighthearted story, or share a moment of play.", "Write down one amusing observation without pressure to perform."),
+  mission("clear-speech", "Clear Speech", "Learning & focus", "Read aloud for five minutes at a comfortable pace, articulating words and completing sentences.", "Read one sentence clearly without forcing your voice."),
+  mission("voice-projection", "Audible Voice", "Learning & focus", "Practice a short explanation at a comfortable, audible volume, pausing and breathing naturally.", "Say one sentence at an easily heard volume."),
+  mission("storytelling", "Tell Better Stories", "Learning & focus", "Tell or record a two-minute story with a setting, event and ending.", "Describe one event in three sentences."),
+  mission("impromptu-speaking", "Think and Speak", "Learning & focus", "Give a one-minute unscripted response to a simple question.", "Say one thought in your own words."),
+  mission("public-speaking", "Public Speaking", "Learning & focus", "Practice a brief talk; share it with a willing listener when ready.", "Say the opening line aloud."),
+  mission("conversation-flow", "Conversation Flow", "Relationships", "Ask a genuine follow-up, then share a related thought in a conversation.", "Ask one genuine follow-up question."),
+  mission("guitar-chords", "Guitar Chords", "Adventure & creativity", "Practice two or three chord shapes and smooth changes for ten minutes.", "Play one chord comfortably."),
+  mission("guitar-rhythm", "Guitar Rhythm", "Adventure & creativity", "Practice a strumming pattern slowly with a steady beat for ten minutes.", "Play one simple rhythm."),
+  mission("guitar-fingerpicking", "Guitar Fingerpicking", "Adventure & creativity", "Practice a simple fingerpicking pattern for ten minutes at a comfortable pace.", "Play one pattern slowly."),
+  mission("guitar-scales", "Guitar Scales and Melody", "Adventure & creativity", "Practice one scale or melody slowly and accurately for ten minutes.", "Play a short phrase."),
+  mission("guitar-songs", "Learn a Guitar Song", "Adventure & creativity", "Practice a small section of a chosen song for ten minutes.", "Practice one chord change or measure."),
+  mission("guitar-ear", "Guitar Ear Training", "Adventure & creativity", "Listen to a short melody and try to reproduce a phrase on guitar.", "Match one note by ear."),
+  mission("guitar-improv", "Guitar Improvisation", "Adventure & creativity", "Play over a simple backing track or invent a short melody for ten minutes.", "Invent one short musical phrase."),
+  mission("language-vocab", "Everyday Vocabulary", "Learning & focus", "Learn and recall five useful words or phrases in your chosen language.", "Recall one word."),
+  mission("language-listening", "Language Listening", "Learning & focus", "Listen to five minutes of understandable material in your chosen language.", "Listen to one short sentence."),
+  mission("language-pronunciation", "Language Pronunciation", "Learning & focus", "Listen to a short phrase and practice repeating it at a comfortable pace.", "Repeat one phrase."),
+  mission("language-grammar", "Language Grammar in Context", "Learning & focus", "Practice one useful sentence pattern with three examples.", "Make one simple sentence."),
+  mission("language-reading", "Language Reading", "Learning & focus", "Read a short passage suited to your level and identify its main idea.", "Read one sentence."),
+  mission("language-writing", "Language Writing", "Learning & focus", "Write three sentences in your chosen language.", "Write one sentence."),
+  mission("language-speaking", "Language Conversation", "Learning & focus", "Speak aloud for five minutes or practice with a willing conversation partner.", "Say one useful phrase."),
   mission("reflection", "Year of Reflection", "Adventure & creativity", "Record one meaningful observation or lesson from the day.", "Write one word about today."),
 ];
+
+// Optional year-long directions. Membership is reusable and nonexclusive; nothing is assigned.
+export const FOCUS_AREAS = [
+  {
+    "id": "calm-confidence",
+    "title": "Calm & Confidence",
+    "description": "Explore ways to respond to anxiety, recover from mistakes and take part in life with greater ease.",
+    "missionIds": [
+      "meditation",
+      "breathing",
+      "hypnosis",
+      "body-relaxation",
+      "thought-reframing",
+      "self-compassion",
+      "social-courage",
+      "confidence",
+      "uncertainty",
+      "recover-mistakes",
+      "rumination",
+      "assertiveness",
+      "humor",
+      "connection"
+    ]
+  },
+  {
+    "id": "speaking-expression",
+    "title": "Speaking & Expression",
+    "description": "Build clear, comfortable speech, storytelling, conversation and public speaking skills.",
+    "missionIds": [
+      "speaking",
+      "clear-speech",
+      "voice-projection",
+      "storytelling",
+      "impromptu-speaking",
+      "public-speaking",
+      "conversation-flow",
+      "listening",
+      "humor",
+      "assertiveness"
+    ]
+  },
+  {
+    "id": "guitar-music",
+    "title": "Guitar & Music",
+    "description": "Build musical fluency through small, regular practice in different skills.",
+    "missionIds": [
+      "music",
+      "guitar-chords",
+      "guitar-rhythm",
+      "guitar-fingerpicking",
+      "guitar-scales",
+      "guitar-songs",
+      "guitar-ear",
+      "guitar-improv"
+    ]
+  },
+  {
+    "id": "language-learning",
+    "title": "Language Learning",
+    "description": "Choose a language and develop vocabulary, listening, speaking, reading and writing over the year.",
+    "missionIds": [
+      "language",
+      "language-vocab",
+      "language-listening",
+      "language-pronunciation",
+      "language-grammar",
+      "language-reading",
+      "language-writing",
+      "language-speaking"
+    ]
+  }
+] as const;
+export type FocusAreaId = (typeof FOCUS_AREAS)[number]["id"];
 
 export const MISSION_DURATIONS = ["calendar-month", 7, 14, 21, 30] as const;
 export type MissionDuration = (typeof MISSION_DURATIONS)[number];
@@ -79,9 +180,11 @@ export const MONTHLY_IDEAS: Readonly<Partial<Record<number, string>>> = {
   3: "morning-light",
 };
 
-export function filterMissionLibrary(query: string, category?: MissionCategory): MissionTemplate[] {
+export function filterMissionLibrary(query: string, category?: MissionCategory, focusArea?: FocusAreaId): MissionTemplate[] {
   const needle = query.trim().toLowerCase();
-  return MISSION_LIBRARY.filter((item) => (!category || item.category === category)
+  const area = FOCUS_AREAS.find((item) => item.id === focusArea);
+  const memberIds = area ? new Set<string>(area.missionIds) : null;
+  return MISSION_LIBRARY.filter((item) => (!memberIds || memberIds.has(item.id)) && (!category || item.category === category)
     && [item.title, item.action, item.floor, item.category].join(" ").toLowerCase().includes(needle));
 }
 
