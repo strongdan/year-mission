@@ -12,6 +12,19 @@ Year Mission is moving to a selectable sequence of personal experiments rather t
 
 Optional year-long **focus areas** group reusable monthly missions without automatically assigning them or prescribing their sequence. Starter areas include Calm & Confidence, Speaking & Expression, Guitar & Music, and Language Learning. Users may browse all missions or filter by focus; missions may belong to more than one area. A focus selection in the initial library is a preview, not a saved commitment.
 
+## Proposed onboarding flow (design for the next slice)
+
+The user should be able to begin without planning a full year. This is a proposed workflow, not implemented persistence.
+
+1. **Choose a direction.** Pick a starter focus area, enter a custom focus, or skip directly to the mission library. Ask “What would you like to be able to do by the end of the year?” with one optional sentence.
+2. **Choose a starting point.** Ask about present experience and practical time available. Keep these questions skippable; do not infer a psychological or health profile.
+3. **Suggest a flexible path.** Show a small set of matching mission choices for now and later. A guitar example might start with chords or rhythm, then songs, fingerpicking or improvisation. Offer a full-year draft as an optional preview, not a requirement or twelve commitments. A custom direction may use a bounded Coach proposal, subject to explicit acceptance; manual creation always works without AI.
+4. **Pick the first mission.** Choose one action, a smaller fallback, and duration (full month by default; two weeks is an easy alternative). Confirm and save only after authenticated persistence is implemented.
+5. **Begin.** Today shows the current action and one daily check-in once the persistence slice is ready. Avoid additional onboarding questions or compulsory assessments.
+6. **Review and choose again.** At the end of the mission, optionally reflect and choose repeat, move to another mission, or change direction. Keep remaining months open and editable.
+
+The focus is a direction, not a parallel streak or required schedule. Users can change it, keep prior evidence, revisit a skill, or do unrelated missions. The initial library preview does not save a chosen focus, a plan, or a check-in. No recording of audio is needed for speaking practice; if recording is personally useful, it is optional.
+
 ## Persistent mission workflow (next implementation slice)
 
 - Add isolated, user-owned canonical mission, daily check-in and assessment data with RLS, additive migration, date-only range validation, one primary active mission and an atomic/idempotent check-in path. Never overload existing profile preference or experiment rows in a way that risks lost updates or changes legacy analytics.
